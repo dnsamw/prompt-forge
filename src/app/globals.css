@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* ─── Tailwind v4 Theme Mapping ────────────────────────────────────────────── */
+@theme {
+  /* Default shadcn/ui colors */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Custom Design Tokens (mapped from your RGB variables) */
+  --color-surface: rgb(var(--surface-rgb));
+  --color-surface-2: rgb(var(--surface-2-rgb));
+  --color-surface-3: rgb(var(--surface-3-rgb));
+  --color-border-2: rgb(var(--border-2-rgb));
+  --color-danger: rgb(var(--danger-rgb));
+  --color-muted-2: rgb(var(--muted-2-rgb));
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Fonts */
+  --font-syne: var(--font-syne), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), monospace;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+/* ─── Variable Definitions ─────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* RGB Constants for custom utilities */
+    --background-rgb: 9 9 14;
+    --surface-rgb: 17 17 24;
+    --surface-2-rgb: 21 21 31;
+    --surface-3-rgb: 26 26 38;
+    --border-rgb: 28 28 44;
+    --border-2-rgb: 37 37 53;
+    --accent-rgb: 124 92 252;
+    --accent-2-rgb: 0 229 204;
+    --danger-rgb: 255 77 109;
+    --foreground-rgb: 232 232 240;
+    --muted-rgb: 107 107 130;
+    --muted-2-rgb: 152 152 170;
+
+    /* shadcn/ui HSL Bridge (The values you provided) */
+    --background: 240 10% 3.9%; /* Adjusted to match your dark theme intent */
+    --foreground: 240 14% 93%;
+    --card: 240 7% 8%;
+    --card-foreground: 240 14% 93%;
+    --popover: 240 7% 8%;
+    --popover-foreground: 240 14% 93%;
+    --primary: 258 96% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 7% 12%;
+    --secondary-foreground: 240 14% 93%;
+    --muted: 240 9% 17%;
+    --muted-foreground: 240 5% 47%;
+    --accent: 258 96% 68%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 348 100% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 8% 14%;
+    --input: 240 8% 14%;
+    --ring: 258 96% 68%;
+    --radius: 0.5rem;
+  }
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border box-border;
+  }
+
+  body {
+    background-color: rgb(var(--background-rgb));
+    color: rgb(var(--foreground-rgb));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-syne);
+  }
+
+  /* Scrollbar Customization */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border-2-rgb));
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--muted-rgb));
+  }
+}
+
+/* ─── Custom Utilities ─────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Accent gradient line */
+  .accent-line {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--accent-rgb)),
+      rgb(var(--accent-2-rgb)),
+      transparent
+    );
+    border-radius: 2px;
+  }
+
+  /* Prompt type pill variants */
+  .prompt-type-ref {
+    background: rgba(124, 92, 252, 0.15);
+    color: #a78bfa;
+    border: 1px solid rgba(124, 92, 252, 0.3);
+  }
+  .prompt-type-outfit {
+    background: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+  }
+  .prompt-type-scene {
+    background: rgba(34, 211, 238, 0.1);
+    color: #22d3ee;
+    border: 1px solid rgba(34, 211, 238, 0.28);
+  }
+  .prompt-type-portrait {
+    background: rgba(244, 114, 182, 0.1);
+    color: #f472b6;
+    border: 1px solid rgba(244, 114, 182, 0.28);
+  }
+  .prompt-type-video {
+    background: rgba(0, 229, 204, 0.1);
+    color: #00e5cc;
+    border: 1px solid rgba(0, 229, 204, 0.28);
+  }
+}
